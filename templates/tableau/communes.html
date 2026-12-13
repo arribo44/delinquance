@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load format_fr %}
+{% block titre %}Communes – Délinquance en France{% endblock %}
+{% block contenu %}
+<h1>Communes</h1>
+
+<section class="panneau" aria-labelledby="titre-recherche">
+  <h2 id="titre-recherche">Rechercher une commune</h2>
+  <div class="recherche">
+    <label for="q" class="champ">Nom ou code INSEE</label>
+    <input id="q" type="search" name="q" form="filtres" value="{{ terme }}" minlength="2" maxlength="60"
+           autocomplete="off" placeholder="par exemple Lyon ou 69123"
+           data-recherche="{% url 'api_communes' %}" data-cible="resultats-recherche" data-query="{{ query_filtres }}">
+    <button type="submit" form="filtres">Rechercher</button>
+  </div>
+  <ul id="resultats-recherche" class="resultats" aria-live="polite">
+    {% if resultats is not None %}
+      {% for r in resultats %}<li><a href="{% url 'commune' r.code %}?{{ query_filtres }}">{{ r.nom }}</a> <span class="aide">{{ r.dep }} - {{ r.lib_dpt }}{% if r.population %} · {{ r.population|nombre }} hab.{% endif %}</span></li>
+      {% empty %}<li class="aide">Aucune commune trouvée.</li>{% endfor %}
+    {% endif %}
+  </ul>
+</section>
+
+<section class="panneau" aria-labelledby="titre-classement">
+  <h2 id="titre-classement">Classement des communes</h2>
+  <p class="aide">Selon les filtres (années, unité, types, régions, départements). Seules les communes dont toutes les données sélectionnées sont publiées sont classées ; Paris, Lyon et Marseille le sont en commune entière.</p>
+  {% if not f.complet %}
+    <p class="encadre info">Sélectionner au moins une année et un type de délinquance dans les filtres.</p>
+  {% else %}
+  <div class="controles">
+    <fieldset class="en-ligne">
+      <legend>Classer par</legend>
+      <label><input type="radio" name="critere" value="taux" form="filtres" data-auto {% if critere == "taux" %}checked{% endif %}> taux</label>
+      <label><input type="radio" name="critere" value="nombre" form="filtres" data-auto {% if critere == "nombre" %}checked{% endif %}> nombre</label>
+    </fieldset>
+    <label class="champ">Population minimale
+      <input type="number" name="pop_min" form="filtres" min="0" step="1000" value="{{ population_min }}">
+    </label>
+    <button type="submit" form="filtres">Mettre à jour</button>
+  </div>
+  <p class="aide">Les taux des petites communes sont très volatils : un seuil de population évite de classer en tête des communes de quelques habitants.</p>
+  <div class="defilement">
+  <table>
+    <thead><tr><th scope="col" class="num">Rang</th><th scope="col">Commune</th><th scope="col">Département</th><th scope="col" class="num">Population</th><th scope="col" class="num">{{ nombre_label }}</th><th scope="col" class="num">Taux {{ taux_label }}</th></tr></thead>
+    <tbody>
+    {% for c in classement %}<tr><td class="num">{{ c.rang }}</td><td><a href="{% url 'commune' c.CODGEO_2026 %}?{{ query_filtres }}">{{ c.nom_commune|default:c.CODGEO_2026 }}</a></td><td>{{ c.DEP }} - {{ c.LIB_DPT }}</td><td class="num">{{ c.population|nombre }}</td><td class="num">{{ c.nombre|nombre }}</td><td class="num">{{ c.taux_pour_mille|taux }}</td></tr>
+    {% empty %}<tr><td colspan="6" class="aide">Aucune commune ne correspond.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="aide">{{ classement|length }} commune(s) affichée(s), 50 au maximum.</p>
+  {% endif %}
+</section>
+{% endblock %}

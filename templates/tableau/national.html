@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% load format_fr %}
+{% block contenu %}
+<h1>Délinquance en France</h1>
+
+{% if not f.complet %}
+<p class="encadre info">Sélectionner au moins une année et un type de délinquance dans les filtres.</p>
+{% else %}
+
+<section class="indicateurs" aria-label="Indicateurs clés">
+  <div class="carte-indicateur">
+    <p class="libelle">{{ nombre_label }} (total)</p>
+    <p class="valeur">{{ total|nombre }}</p>
+    {% include "_graphique.html" with id="spark_nombre" spec=graphiques.spark_nombre alt="Évolution du nombre par année" %}
+  </div>
+  <div class="carte-indicateur">
+    <p class="libelle">{{ nombre_label }} par année (moyenne)</p>
+    <p class="valeur">{{ moyenne|nombre }}</p>
+    {% if evolution is not None %}<p class="delta {{ evolution|sens }}">{{ evolution|variation }} entre {{ premiere_annee }} et {{ derniere_annee }}</p>{% endif %}
+  </div>
+  <div class="carte-indicateur">
+    <p class="libelle">Taux moyen ({{ taux_label }})</p>
+    <p class="valeur">{{ taux_moyen|taux }}</p>
+    {% include "_graphique.html" with id="spark_taux" spec=graphiques.spark_taux alt="Évolution du taux par année" %}
+  </div>
+</section>
+
+{% for note in notes %}<p class="note">{{ note }}</p>{% endfor %}
+
+<div class="grille-2">
+  <section class="panneau">
+    <h2>Top 5 des types de délinquance</h2>
+    {% include "_graphique.html" with id="top5" spec=graphiques.top5 alt="Les 5 types de délinquance au plus grand nombre" %}
+  </section>
+  <section class="panneau">
+    <h2>Évolution par type</h2>
+    {% include "_graphique.html" with id="evolution" spec=graphiques.evolution alt="Évolution du nombre par type et par année" %}
+  </section>
+  <section class="panneau">
+    <h2>Répartition par famille</h2>
+    {% include "_graphique.html" with id="familles" spec=graphiques.familles alt="Répartition du nombre par famille de délinquance" %}
+  </section>
+  <section class="panneau">
+    <h2>Statistiques par année</h2>
+    <div class="defilement">
+    <table>
+      <thead><tr><th scope="col">Année</th><th scope="col" class="num">{{ nombre_label }}</th><th scope="col" class="num">Évol. N-1</th><th scope="col" class="num">Taux {{ taux_label }}</th><th scope="col" class="num">Évol. N-1</th></tr></thead>
+      <tbody>
+      {% for a in annuel %}<tr><td>{{ a.annee }}</td><td class="num">{{ a.nombre|nombre }}</td><td class="num {{ a.variation_nombre|sens }}">{{ a.variation_nombre|variation }}</td><td class="num">{{ a.taux_pour_mille|taux }}</td><td class="num {{ a.variation_taux|sens }}">{{ a.variation_taux|variation }}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </section>
+</div>
+
+<h2 class="titre-section">Par département</h2>
+<div class="bascule" role="group" aria-label="Mesure affichée sur la carte">
+  Afficher :
+  <label><input type="radio" name="carte" value="taux" form="filtres" data-auto {% if mesure == "taux" %}checked{% endif %}> le taux {{ taux_label }}</label>
+  <label><input type="radio" name="carte" value="nombre" form="filtres" data-auto {% if mesure == "nombre" %}checked{% endif %}> le nombre</label>
+</div>
+<div class="grille-2">
+  <section class="panneau">
+    <h3>Carte de la France métropolitaine</h3>
+    {% include "_graphique.html" with id="carte" spec=graphiques.carte alt="Carte des départements métropolitains" %}
+    {% if outre_mer %}
+    <h4>Outre-mer</h4>
+    <table>
+      <thead><tr><th scope="col">Département</th><th scope="col" class="num">{{ nombre_label }}</th><th scope="col" class="num">Taux {{ taux_label }}</th></tr></thead>
+      <tbody>{% for d in outre_mer %}<tr><td>{{ d.DEP }} - {{ d.LIB_DPT }}</td><td class="num">{{ d.nombre|nombre }}</td><td class="num">{{ d.taux_pour_mille|taux }}</td></tr>{% endfor %}</tbody>
+    </table>
+    {% endif %}
+  </section>
+  <section class="panneau">
+    <h3>Départements par {{ titre_mesure|lower }}</h3>
+    {% if deps_tronques %}<p class="aide">Les 30 premiers départements de la sélection.</p>{% endif %}
+    {% include "_graphique.html" with id="departements" spec=graphiques.departements alt="Classement des départements" %}
+  </section>
+</div>
+
+<div class="grille-2">
+  <section class="panneau">
+    <h2>Évolution du taux ({{ taux_label }})</h2>
+    {% include "_graphique.html" with id="evolution_taux" spec=graphiques.evolution_taux alt="Évolution du taux moyen par année" %}
+  </section>
+  {% if graphiques.chaleur %}
+  <section class="panneau">
+    <h2>Famille × type</h2>
+    {% include "_graphique.html" with id="chaleur" spec=graphiques.chaleur alt="Nombre par famille et type de délinquance" %}
+  </section>
+  {% endif %}
+</div>
+
+<section class="panneau">
+  <h2>Données filtrées</h2>
+  <p class="aide">Les 100 lignes communales au plus grand nombre {{ de_unite }} (arrondissements de Paris, Lyon et Marseille exclus : ces villes figurent en commune entière).</p>
+  <div class="defilement hauteur-limitee">
+  <table>
+    <thead><tr><th scope="col">Année</th><th scope="col">Commune</th><th scope="col">Département</th><th scope="col">Type</th><th scope="col" class="num">{{ nombre_label }}</th><th scope="col" class="num">Taux ‰</th></tr></thead>
+    <tbody>
+    {% for l in top %}<tr><td>{{ l.annee }}</td><td><a href="{% url 'commune' l.CODGEO_2026 %}?{{ query_filtres }}">{{ l.nom_commune|default:l.CODGEO_2026 }}</a></td><td>{{ l.DEP }} - {{ l.LIB_DPT }}</td><td>{{ l.indicateur }}</td><td class="num">{{ l.nombre|nombre }}</td><td class="num">{{ l.taux_pour_mille|taux }}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p><a class="bouton principal" href="{% url 'export_csv' %}?{{ query_filtres }}">Télécharger toutes les données filtrées (CSV)</a></p>
+  <p class="aide">L'export contient toutes les lignes communales, avec le code INSEE, le statut de diffusion, la valeur complémentaire des communes sous secret et une colonne <code>est_arrondissement</code> : pour faire des totaux, exclure les lignes où elle vaut <code>True</code>.</p>
+</section>
+{% endif %}
+{% endblock %}

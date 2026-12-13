@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load format_fr %}
+{% block titre %}{{ info.nom_commune }} – Délinquance en France{% endblock %}
+{% block contenu %}
+<p><a href="{% url 'communes' %}?{{ query_filtres }}">← Communes</a></p>
+<h1>{{ info.nom_commune }}</h1>
+<p class="aide">{{ info.DEP }} - {{ info.LIB_DPT }} · {{ info.LIB_REGION }} · {% if info.population %}{{ info.population|nombre }} habitants{% else %}population inconnue{% endif %} · code INSEE {{ code }}{% if info.est_arrondissement %} · arrondissement municipal{% endif %}</p>
+
+{% if not f.complet %}
+<p class="encadre info">Sélectionner au moins une année et un type de délinquance dans les filtres.</p>
+{% else %}
+  {% if taux_commune is None %}
+  <div class="encadre info" role="status">
+    <strong>Données sous secret statistique.</strong>
+    Les données de cette commune ne sont pas publiées pour la sélection : moins de 6 faits enregistrés sur 3 années successives (secret statistique du SSMSI).
+  </div>
+  {% else %}
+  <section class="indicateurs" aria-label="Comparaison des taux">
+    <div class="carte-indicateur">
+      <p class="libelle">Taux de la commune ({{ taux_label }})</p>
+      <p class="valeur">{{ taux_commune|taux }}</p>
+      <p class="aide">{{ nombre_label }} : {{ nombre_commune|nombre }}</p>
+    </div>
+    {% for c in comparaisons %}
+    <div class="carte-indicateur">
+      <p class="libelle">{{ c.niveau }}</p>
+      <p class="valeur">{{ c.taux|taux }}</p>
+      <p class="delta {{ c.ecart|sens }}">commune : {{ c.ecart|ecart }}</p>
+    </div>
+    {% endfor %}
+  </section>
+  {% if nb_secret %}<p class="note">{{ nb_secret }} combinaison(s) année × type sont sous secret statistique pour cette commune : elles sont exclues, et les références sont calculées sur les mêmes années et types.</p>{% endif %}
+  <p class="note">Les taux des petites communes varient fortement d'une année à l'autre : quelques faits de plus ou de moins suffisent à les modifier.{% if strate %} Les « communes de {{ strate }} » regroupent les communes françaises de même taille (population la plus récente).{% endif %}</p>
+
+  <div class="grille-2">
+    <section class="panneau">
+      <h2>Taux par année</h2>
+      {% include "_graphique.html" with id="taux" spec=graphiques.taux alt="Taux de la commune comparé aux références par année" %}
+    </section>
+    <section class="panneau">
+      <h2>{{ nombre_label }} par type</h2>
+      {% include "_graphique.html" with id="types" spec=graphiques.types alt="Nombre par type et par année dans la commune" %}
+    </section>
+  </div>
+  {% endif %}
+
+  <section class="panneau">
+    <h2>Détail par année et par type</h2>
+    <div class="defilement hauteur-limitee">
+    <table>
+      <thead><tr><th scope="col">Année</th><th scope="col">Type</th><th scope="col">Famille</th><th scope="col">Diffusion</th><th scope="col" class="num">{{ nombre_label }}</th><th scope="col" class="num">Taux {{ taux_label }}</th></tr></thead>
+      <tbody>
+      {% for d in detail %}<tr><td>{{ d.annee }}</td><td>{{ d.indicateur }}</td><td>{{ d.famille }}</td><td>{{ d.diffusion }}</td><td class="num">{{ d.nombre|nombre }}</td><td class="num">{{ d.taux_pour_mille|taux }}</td></tr>
+      {% empty %}<tr><td colspan="6" class="aide">Aucune donnée pour cette sélection.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </section>
+{% endif %}
+{% endblock %}

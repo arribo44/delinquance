@@ -1,0 +1,27 @@
+{% extends "erreurs/base_erreur.html" %}
+{% block titre_erreur %}Dossier introuvable{% endblock %}
+{% block code %}404{% endblock %}
+{% block titre_page %}Dossier introuvable{% endblock %}
+{% block illustration %}
+<svg viewBox="0 0 200 160" width="200" height="160" focusable="false">
+  <path d="M20 40h50l12 14h88v86H20z" fill="#e3ebff" stroke="#1d4ed8" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M20 66h150" stroke="#1d4ed8" stroke-width="4"/>
+  <circle cx="112" cy="104" r="26" fill="#ffffff" stroke="#1f2328" stroke-width="6"/>
+  <path d="M131 123l26 26" stroke="#1f2328" stroke-width="10" stroke-linecap="round"/>
+  <text x="112" y="114" text-anchor="middle" font-size="30" font-weight="700" fill="#1d4ed8" font-family="system-ui, sans-serif">?</text>
+</svg>
+{% endblock %}
+{% block explication %}
+<p>Aucune page ne correspond à l'adresse <code>{{ chemin }}</code>.</p>
+<p>Le lien est peut-être incomplet, ou le code INSEE demandé ne correspond à aucune commune de la base
+du SSMSI (les communes fusionnées ou renommées portent le code de la géographie 2026).</p>
+<form class="recherche" method="get" action="{% url 'communes' %}" role="search">
+  <label for="q-404" class="champ">Chercher une commune</label>
+  <input id="q-404" type="search" name="q" minlength="2" maxlength="60" placeholder="Nom ou code INSEE, par exemple Lyon ou 69123">
+  <button type="submit">Rechercher</button>
+</form>
+{% endblock %}
+{% block actions %}
+<a class="bouton principal" href="{% url 'national' %}">Tableau national</a>
+<a class="bouton" href="{% url 'communes' %}">Classement des communes</a>
+{% endblock %}

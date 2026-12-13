@@ -1,0 +1,4 @@
+6852e423775065a4c1c71d11345e455eaeda4a7b7b9f59d1764e5984504ed5f3  static/vendor/vega/vega-6.4.2.min.js
+e538a3555ac7481a8ece148524edc28928392021defe73a27933295066e1fe2b  static/vendor/vega/vega-embed-7.5.0.min.js
+b8ace023ba294ea2dc0a6bc990b638f7ee0109578f263e8a7e242502f13d392d  static/vendor/vega/vega-interpreter-2.3.2.js
+6d5035fdd429b4bc6f91f3754426c3f516f3dbd8e08b105cfc2496bed4ebd254  static/vendor/vega/vega-lite-6.4.1.min.js

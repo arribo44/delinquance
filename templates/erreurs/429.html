@@ -1,0 +1,32 @@
+{% extends "erreurs/base_erreur.html" %}
+{% block titre_erreur %}Trop de demandes{% endblock %}
+{% block code %}429{% endblock %}
+{% block titre_page %}{% if cause == "exports" %}Exports en file d'attente{% else %}Trop de demandes{% endif %}{% endblock %}
+{% block illustration %}
+<svg viewBox="0 0 200 160" width="200" height="160" focusable="false">
+  <path d="M24 140h96" stroke="#1f2328" stroke-width="4" stroke-linecap="round"/>
+  <rect x="30" y="100" width="18" height="40" rx="3" fill="#e3ebff" stroke="#1d4ed8" stroke-width="4"/>
+  <rect x="56" y="76" width="18" height="64" rx="3" fill="#e3ebff" stroke="#1d4ed8" stroke-width="4"/>
+  <rect x="82" y="48" width="18" height="92" rx="3" fill="#fff4e5" stroke="#b42318" stroke-width="4"/>
+  <path d="M74 30h34" stroke="#b42318" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <path d="M132 30h44M132 140h44" stroke="#1f2328" stroke-width="5" stroke-linecap="round"/>
+  <path d="M138 30c0 30 32 36 32 55s-32 25-32 55M170 30c0 30-32 36-32 55s32 25 32 55" fill="none" stroke="#1f2328" stroke-width="4"/>
+  <path d="M146 52h16l-8 14z" fill="#1d4ed8"/>
+  <path d="M141 136c4-14 22-14 26 0z" fill="#1d4ed8"/>
+</svg>
+{% endblock %}
+{% block explication %}
+{% if cause == "exports" %}
+<p>Plusieurs exports CSV sont déjà en cours de préparation. Pour que le service reste rapide pour
+tout le monde, leur nombre simultané est limité.</p>
+{% else %}
+<p>Votre connexion a envoyé beaucoup de demandes en peu de temps. Pour que le service reste
+disponible pour tout le monde, leur nombre est limité par minute.</p>
+{% endif %}
+<p>Patienter {% if attente >= 60 %}une minute{% else %}une trentaine de secondes{% endif %} puis réessayer suffit : aucune
+action n'est nécessaire de votre part, et votre sélection est conservée dans l'adresse de la page.</p>
+{% endblock %}
+{% block actions %}
+<a class="bouton principal" href="">Réessayer</a>
+<a class="bouton" href="{% url 'national' %}">Tableau national</a>
+{% endblock %}

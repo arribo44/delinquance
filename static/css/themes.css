@@ -1,0 +1,247 @@
+/*
+ * Thèmes visuels du site, choisis dans l'en-tête (attribut data-theme sur <html>).
+ * Le thème « clair » est celui de app.css. Chaque thème redéfinit les variables,
+ * puis ajoute quelques touches propres à son ambiance.
+ * Aucune police externe (CSP stricte, pas d'appel à un service tiers) :
+ * uniquement des polices système, avec des solutions de repli.
+ * Aucun logo ni élément de charte officielle : de simples ambiances.
+ */
+
+/* ───────────────────────── Dossier d'enquête ───────────────────────── */
+:root[data-theme="dossier"] {
+  --fond: #e6d7b8;
+  --surface: #fbf6ea;
+  --surface-2: #f1e6cc;
+  --bordure: #c9b48a;
+  --texte: #2b2118;
+  --discret: #5e4e3a;
+  --accent: #8c2f1b;
+  --accent-doux: #f6e1d6;
+  --hausse: #9b1c1c;
+  --baisse: #2f6b2f;
+  --alerte-fond: #fff3b0;
+  --alerte-bord: #d9b600;
+  --rayon: 3px;
+  --sur-accent: #ffffff;
+  --info-bord: #e0b8a6;
+  --succes-fond: #e3eed8;
+  --succes-bord: #a9c79a;
+  --attention-texte: #6b4a00;
+  --infobulle-fond: rgba(251, 246, 234, .98);
+  --ombre: rgba(60, 40, 10, .18);
+  --entete-fond: #d8c398;
+  --entete-texte: #2b2118;
+  --entete-lien: #4f412f;
+  --entete-bord: #b39b6c;
+  --entete-repere: #8c2f1b;
+  --police-titres: "Courier Prime", "Courier New", Courier, "Nimbus Mono PS", "Liberation Mono", monospace;
+  --police-chiffres: var(--police-titres);
+  --graph-1: #8c2f1b; --graph-2: #3e5a7a; --graph-3: #b8860b; --graph-4: #5b7f3a;
+  --graph-5: #7a4b8c; --graph-6: #c0632f; --graph-7: #4f8a8b; --graph-8: #6b5b45;
+  --graph-sequence: yelloworangebrown;
+}
+/* Fond « papier » légèrement texturé */
+[data-theme="dossier"] body {
+  background-image: repeating-linear-gradient(0deg, rgba(120, 90, 40, .04) 0 1px, transparent 1px 4px);
+}
+/* Panneaux en chemises cartonnées, avec un onglet */
+[data-theme="dossier"] .panneau,
+[data-theme="dossier"] .carte-indicateur,
+[data-theme="dossier"] .page-erreur {
+  position: relative; border-top: 6px solid #d8c398; box-shadow: 2px 3px 0 var(--ombre);
+}
+[data-theme="dossier"] .panneau::before {
+  content: ""; position: absolute; top: -14px; left: 1.2rem; width: 6.5rem; height: 9px;
+  background: #d8c398; border-radius: 4px 4px 0 0;
+}
+/* Titres soulignés au surligneur */
+[data-theme="dossier"] h1 {
+  width: fit-content; padding: 0 .2em;
+  background: linear-gradient(transparent 58%, #fff27a 58%, #fff27a 92%, transparent 92%);
+}
+[data-theme="dossier"] .marque { letter-spacing: .02em; }
+[data-theme="dossier"] .marque::before { content: "DOSSIER · "; content: "DOSSIER · " / ""; color: var(--accent); }
+/* Code d'erreur en tampon encreur */
+[data-theme="dossier"] .page-erreur .code-erreur {
+  display: inline-block; padding: .15rem .6rem; border: 3px double var(--accent);
+  transform: rotate(-4deg); font-family: var(--police-titres); font-size: 1rem;
+}
+[data-theme="dossier"] .pastille { border-radius: 2px; font-family: var(--police-titres); }
+[data-theme="dossier"] th { font-family: var(--police-titres); }
+
+/* ─────────────────────── Salle de commandement ─────────────────────── */
+:root[data-theme="commandement"] {
+  color-scheme: dark;
+  --fond: #07111f;
+  --surface: #0d1b2e;
+  --surface-2: #13263f;
+  --bordure: #23476d;
+  --texte: #d8e6f5;
+  --discret: #93acc8;
+  --accent: #22d3ee;
+  --accent-doux: #0b3240;
+  --hausse: #ff7b7b;
+  --baisse: #4ade80;
+  --alerte-fond: #2b2410;
+  --alerte-bord: #b88a1b;
+  --rayon: 4px;
+  --sur-accent: #03222b;
+  --info-bord: #1b5f73;
+  --succes-fond: #0f2e1f;
+  --succes-bord: #2f6b48;
+  --attention-texte: #fbbf24;
+  --infobulle-fond: rgba(9, 22, 38, .97);
+  --ombre: rgba(0, 0, 0, .5);
+  --entete-fond: #040b15;
+  --entete-texte: #e6f6ff;
+  --entete-lien: #93acc8;
+  --entete-bord: #22d3ee;
+  --entete-repere: #22d3ee;
+  --police-chiffres: ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", Consolas, monospace;
+  --police-titres: var(--police-chiffres);
+  --graph-1: #22d3ee; --graph-2: #f59e0b; --graph-3: #f472b6; --graph-4: #a3e635;
+  --graph-5: #818cf8; --graph-6: #fb7185; --graph-7: #34d399; --graph-8: #facc15;
+  --graph-sequence: plasma;
+}
+/* Grille d'écran de supervision */
+[data-theme="commandement"] body {
+  background-image:
+    linear-gradient(rgba(34, 211, 238, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, .05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+[data-theme="commandement"] .entete nav a,
+[data-theme="commandement"] .marque { text-transform: uppercase; letter-spacing: .08em; font-size: .86rem; }
+[data-theme="commandement"] .marque { font-size: 1rem; color: var(--accent); }
+[data-theme="commandement"] .marque::before { content: "● "; content: "● " / ""; color: #4ade80; }
+[data-theme="commandement"] .panneau,
+[data-theme="commandement"] .carte-indicateur,
+[data-theme="commandement"] .page-erreur,
+[data-theme="commandement"] .filtres form {
+  box-shadow: inset 0 0 0 1px rgba(34, 211, 238, .08), 0 0 18px rgba(34, 211, 238, .06);
+}
+/* Coins de viseur sur les indicateurs clés */
+[data-theme="commandement"] .carte-indicateur {
+  background-image:
+    linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent));
+  background-size: 14px 2px, 2px 14px, 14px 2px, 2px 14px;
+  background-position: top left, top left, bottom right, bottom right;
+  background-repeat: no-repeat;
+}
+[data-theme="commandement"] .carte-indicateur .valeur { color: var(--accent); }
+[data-theme="commandement"] h1, [data-theme="commandement"] h2 { text-transform: uppercase; letter-spacing: .05em; }
+[data-theme="commandement"] th { text-transform: uppercase; letter-spacing: .04em; font-size: .8rem; color: var(--discret); }
+
+/* ──────────────────────── Bleu institutionnel ──────────────────────── */
+:root[data-theme="institutionnel"] {
+  --fond: #f2f4f8;
+  --surface: #ffffff;
+  --surface-2: #e8edf5;
+  --bordure: #c9d3e3;
+  --texte: #161b2e;
+  --discret: #4a5470;
+  --accent: #1f3a93;
+  --accent-doux: #e6ebf8;
+  --hausse: #b0172e;
+  --baisse: #1d6b3f;
+  --alerte-fond: #fff4e5;
+  --alerte-bord: #e5a50a;
+  --rayon: 2px;
+  --sur-accent: #ffffff;
+  --info-bord: #b6c3e6;
+  --succes-fond: #e5f3ea;
+  --succes-bord: #9ccfb0;
+  --attention-texte: #7a4300;
+  --ombre: rgba(15, 31, 77, .14);
+  --entete-fond: #0f1f4d;
+  --entete-texte: #ffffff;
+  --entete-lien: #c8d3f0;
+  --entete-bord: #c8102e;
+  --entete-repere: #ffffff;
+  --police-titres: "Helvetica Neue", Arial, "Liberation Sans", system-ui, sans-serif;
+  --graph-1: #1f3a93; --graph-2: #c8102e; --graph-3: #6c8ebf; --graph-4: #e09a00;
+  --graph-5: #2e8b57; --graph-6: #7b5ea7; --graph-7: #8a9bb8; --graph-8: #e05d6f;
+  --graph-sequence: blues;
+}
+/* Liseré tricolore sous l'en-tête */
+[data-theme="institutionnel"] .entete {
+  border-bottom: 4px solid #c8102e;
+}
+[data-theme="institutionnel"] .marque { text-transform: uppercase; letter-spacing: .06em; font-weight: 800; }
+[data-theme="institutionnel"] .marque::after {
+  content: "Statistiques publiques"; content: "Statistiques publiques" / ""; display: block;
+  font-size: .72rem; font-weight: 500; letter-spacing: .12em; color: var(--entete-lien);
+}
+[data-theme="institutionnel"] h1 { font-weight: 800; border-left: 5px solid var(--accent); padding-left: .7rem; }
+[data-theme="institutionnel"] h2 { color: var(--accent); }
+[data-theme="institutionnel"] .panneau,
+[data-theme="institutionnel"] .carte-indicateur { border-top: 3px solid var(--accent); }
+[data-theme="institutionnel"] th { background: var(--accent); color: #ffffff; }
+[data-theme="institutionnel"] .choix-theme select,
+[data-theme="scene"] .choix-theme select,
+[data-theme="commandement"] .choix-theme select { border-color: var(--entete-lien); }
+
+/* ─────────────────────────── Scène de crime ─────────────────────────── */
+:root[data-theme="scene"] {
+  --fond: #efeee8;
+  --surface: #ffffff;
+  --surface-2: #f2f1e8;
+  --bordure: #d2d0c2;
+  --texte: #121212;
+  --discret: #4a4a44;
+  --accent: #141414;
+  --accent-doux: #fff6bf;
+  --hausse: #c1121f;
+  --baisse: #1b6e3a;
+  --alerte-fond: #fff6bf;
+  --alerte-bord: #e0b800;
+  --rayon: 0;
+  --sur-accent: #ffd400;
+  --info-bord: #e0c84a;
+  --succes-fond: #e6f2e9;
+  --succes-bord: #9ccaa9;
+  --attention-texte: #6e4f00;
+  --ombre: rgba(0, 0, 0, .25);
+  --entete-fond: #111111;
+  --entete-texte: #ffd400;
+  --entete-lien: #e8e6da;
+  --entete-bord: #111111;
+  --entete-repere: #ffd400;
+  --police-titres: Impact, Haettenschweiler, "Arial Narrow Bold", "Liberation Sans Narrow", "DejaVu Sans Condensed", sans-serif;
+  --graph-1: #141414; --graph-2: #e0a800; --graph-3: #c1121f; --graph-4: #5c6b73;
+  --graph-5: #2a9d8f; --graph-6: #8d5a97; --graph-7: #f4a261; --graph-8: #264653;
+  --graph-sequence: yelloworangered;
+}
+/* Ruban de signalisation sous l'en-tête */
+[data-theme="scene"] .entete { position: relative; margin-bottom: 14px; }
+[data-theme="scene"] .entete::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -14px; height: 14px;
+  background: repeating-linear-gradient(-45deg, #ffd400 0 18px, #111111 18px 36px);
+}
+[data-theme="scene"] h1, [data-theme="scene"] h2, [data-theme="scene"] .marque {
+  text-transform: uppercase; letter-spacing: .03em; font-weight: 400;
+}
+[data-theme="scene"] h1 { font-size: 2rem; }
+[data-theme="scene"] .marque { font-size: 1.3rem; }
+[data-theme="scene"] .panneau,
+[data-theme="scene"] .carte-indicateur { border: 2px solid #111111; box-shadow: 5px 5px 0 #ffd400; }
+[data-theme="scene"] .page-erreur { border: 2px solid #111111; box-shadow: 8px 8px 0 #ffd400; }
+[data-theme="scene"] .carte-indicateur .libelle { text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+[data-theme="scene"] th { background: #111111; color: #ffd400; }
+/* Étiquette jaune « pièce à conviction » sur le code d'erreur */
+[data-theme="scene"] .page-erreur .code-erreur {
+  display: inline-block; padding: .1rem .5rem; background: #ffd400; color: #111111;
+}
+[data-theme="scene"] a { text-decoration-thickness: 2px; }
+[data-theme="scene"] :focus-visible { outline: 3px solid #111111; box-shadow: 0 0 0 6px #ffd400; }
+[data-theme="scene"] .entete :focus-visible { outline-color: #ffd400; box-shadow: none; }
+
+/* ─────────── Bouton de retour en haut : bordure visible sur fonds sombres ─────────── */
+[data-theme="commandement"] .haut-de-page { box-shadow: 0 0 0 2px var(--fond), 0 0 16px rgba(34, 211, 238, .45); }
+[data-theme="scene"] .haut-de-page { box-shadow: 0 0 0 3px #ffd400; }
+
+@media print {
+  :root[data-theme] body { background: #ffffff; }
+  [data-theme] .entete::after, [data-theme] .marque::before, [data-theme] .marque::after { display: none; }
+}

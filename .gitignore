@@ -1,0 +1,43 @@
+# Environnement virtuel
+.venv/
+
+# Secrets et configuration locale
+.secret_key
+.env
+.streamlit/secrets.toml
+
+# Données volumineuses (retéléchargeables avec DATAS/telecharger.py)
+DATAS/*.parquet
+DATAS/delinquance_dep_*.csv
+DATAS/*.part
+DATAS/DUCKDB/
+# Fichier de référence non utilisé par l'application (19 Mo)
+DATAS/georef-svg.json
+
+# Django
+staticfiles/
+
+# Réglages locaux de Claude Code
+.claude/settings.local.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.py[cod]
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Compétences d'agent (liens symboliques propres à l'environnement)
+.agents/skills/developing-with-streamlit
+.claude/skills/developing-with-streamlit

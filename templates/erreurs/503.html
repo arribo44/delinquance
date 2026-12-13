@@ -1,0 +1,32 @@
+{% extends "erreurs/base_erreur.html" %}
+{% block titre_erreur %}{% if cause == "delai" %}Calcul trop long{% else %}Données en cours d'actualisation{% endif %}{% endblock %}
+{% block code %}503{% endblock %}
+{% block titre_page %}{% if cause == "delai" %}Calcul trop long{% else %}Données en cours d'actualisation{% endif %}{% endblock %}
+{% block illustration %}
+<svg viewBox="0 0 200 160" width="200" height="160" focusable="false">
+  <ellipse cx="78" cy="38" rx="46" ry="14" fill="#e3ebff" stroke="#1d4ed8" stroke-width="4"/>
+  <path d="M32 38v76c0 8 20 14 46 14s46-6 46-14V38" fill="#e3ebff" stroke="#1d4ed8" stroke-width="4"/>
+  <path d="M32 64c0 8 20 14 46 14s46-6 46-14M32 90c0 8 20 14 46 14s46-6 46-14" fill="none" stroke="#1d4ed8" stroke-width="4"/>
+  <circle cx="146" cy="104" r="34" fill="#ffffff" stroke="#1f2328" stroke-width="5"/>
+  <path d="M146 82v22l14 10" fill="none" stroke="#1f2328" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M138 64h16" stroke="#1f2328" stroke-width="5" stroke-linecap="round"/>
+</svg>
+{% endblock %}
+{% block explication %}
+{% if cause == "delai" %}
+<p>Le calcul demandé a dépassé le temps autorisé : la sélection porte sur trop de données à la fois.</p>
+<p>Réduire la sélection permet d'obtenir le résultat : moins d'années, quelques départements ou
+régions, ou un seul type de délinquance.</p>
+{% else %}
+<p>La base statistique de la délinquance est en cours de préparation ou de mise à jour à partir des
+données publiées par le SSMSI sur data.gouv.fr.</p>
+<p>Le service sera rétabli dans quelques minutes : la page pourra alors être rechargée.</p>
+{% if debug %}<p class="encadre info">Mode développement : construire la base avec
+<code>.venv/bin/python DATAS/telecharger.py --construire</code>.</p>{% endif %}
+{% endif %}
+{% endblock %}
+{% block actions %}
+<a class="bouton principal" href="">Réessayer</a>
+{% if cause == "delai" %}<a class="bouton" href="{{ chemin }}">Revenir à la sélection par défaut</a>{% endif %}
+<a class="bouton" href="{% url 'national' %}">Tableau national</a>
+{% endblock %}

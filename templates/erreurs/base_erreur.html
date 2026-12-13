@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titre %}{% block titre_erreur %}{% endblock %} – Délinquance en France{% endblock %}
+{% block graphiques %}{% endblock %}
+{% block contenu %}
+<section class="page-erreur" aria-labelledby="titre-erreur">
+  <div class="illustration" aria-hidden="true">{% block illustration %}{% endblock %}</div>
+  <div class="texte-erreur">
+    <p class="code-erreur">Erreur {% block code %}{% endblock %}</p>
+    <h1 id="titre-erreur">{% block titre_page %}{% endblock %}</h1>
+    {% block explication %}{% endblock %}
+    <div class="actions-erreur">{% block actions %}{% endblock %}</div>
+  </div>
+</section>
+{% endblock %}

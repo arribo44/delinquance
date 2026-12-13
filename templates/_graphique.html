@@ -1,0 +1,1 @@
+{% if spec %}{% with sid="spec-"|add:id %}<div class="graphique" data-spec="{{ sid }}" role="img" aria-label="{{ alt }}"></div>{{ spec|json_script:sid }}{% endwith %}{% endif %}

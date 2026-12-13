@@ -1,0 +1,54 @@
+{% load static %}<!doctype html>
+<html lang="fr" data-theme="{{ theme }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf-token" content="{{ csrf_token }}">
+<title>Explorateur DuckDB</title>
+<link rel="stylesheet" href="{% static 'css/explorateur.css' %}">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <h1><a href="{% url 'national' %}" class="retour" title="Retour au tableau de bord">←</a> Explorateur DuckDB</h1>
+  <label>Table
+    <select id="table"></select>
+  </label>
+  <span id="status">Chargement…</span>
+  <span id="error"></span>
+  <span class="spacer"></span>
+  <button id="reset" type="button">Effacer les filtres et tris</button>
+  <details class="columns">
+    <summary>Colonnes</summary>
+    <div class="menu" id="columns-menu"></div>
+  </details>
+  <label>Lignes/page
+    <select id="page-size">
+      <option>50</option><option selected>100</option><option>250</option><option>500</option><option>1000</option>
+    </select>
+  </label>
+  <div class="pager">
+    <button id="first" type="button" title="Première page">«</button>
+    <button id="prev" type="button" title="Page précédente">‹</button>
+    <span id="page-info"></span>
+    <button id="next" type="button" title="Page suivante">›</button>
+    <button id="last" type="button" title="Dernière page">»</button>
+  </div>
+</header>
+<main id="grid" tabindex="-1">
+  <table>
+    <thead></thead>
+    <tbody></tbody>
+  </table>
+</main>
+<button type="button" class="haut-de-page cache" id="haut-de-page" aria-label="Remonter en haut du tableau" title="Remonter en haut du tableau">
+  <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<footer>
+  Clic sur un en-tête : trier (croissant, décroissant, aucun) · Maj+clic : ajouter un tri secondaire ·
+  Les listes de filtres n'affichent que les valeurs compatibles avec les autres filtres (effectifs entre parenthèses).
+  <span class="version">Version {{ version }}</span>
+</footer>
+<script src="{% static 'js/explorateur.js' %}"></script>
+</body>
+</html>

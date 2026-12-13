@@ -1,0 +1,20 @@
+[project]
+name = "dashboard-delinquance"
+version = "2.0.0"
+description = "Tableau de bord de la délinquance enregistrée en France (Django + DuckDB)"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["ANCIEN_STREAMLIT", "staticfiles"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S"]
+ignore = [
+    "S608",  # SQL construit : seuls des fragments constants ou des identifiants validés sont insérés
+    "S101",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]

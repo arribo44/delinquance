@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block titre %}{{ titre }} – Délinquance en France{% endblock %}
+{% block contenu %}
+<h1>{{ titre }}</h1>
+<p class="encadre alerte">{{ message }}</p>
+<p><a href="{% url 'national' %}{% if query_filtres %}?{{ query_filtres }}{% endif %}">Retour au tableau de bord</a></p>
+{% endblock %}

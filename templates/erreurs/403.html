@@ -1,0 +1,30 @@
+{% extends "erreurs/base_erreur.html" %}
+{% block titre_erreur %}{% if cause == "csrf" %}Session expirée{% else %}Accès refusé{% endif %}{% endblock %}
+{% block code %}403{% endblock %}
+{% block titre_page %}{% if cause == "csrf" %}Session expirée{% else %}Accès refusé{% endif %}{% endblock %}
+{% block illustration %}
+<svg viewBox="0 0 200 160" width="200" height="160" focusable="false">
+  <path d="M20 40h50l12 14h88v86H20z" fill="#e3ebff" stroke="#1d4ed8" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M20 66h150" stroke="#1d4ed8" stroke-width="4"/>
+  <path d="M84 98V86a16 16 0 0 1 32 0v12" fill="none" stroke="#1f2328" stroke-width="7" stroke-linecap="round"/>
+  <rect x="72" y="96" width="56" height="40" rx="6" fill="#fff4e5" stroke="#b42318" stroke-width="4"/>
+  <circle cx="100" cy="112" r="5" fill="#b42318"/>
+  <path d="M100 116v9" stroke="#b42318" stroke-width="5" stroke-linecap="round"/>
+</svg>
+{% endblock %}
+{% block explication %}
+{% if cause == "csrf" %}
+<p>Le jeton de sécurité qui accompagne cette page a expiré ou n'a pas été transmis. Il protège
+le site contre les demandes envoyées à votre insu depuis un autre site.</p>
+<p>Cela arrive quand la page est restée ouverte longtemps, après un redémarrage du serveur, ou si
+votre navigateur bloque les cookies de ce site. Recharger la page en fournit un nouveau.</p>
+{% else %}
+<p>Cette ressource n'est pas accessible. Les statistiques publiques du site restent consultables
+librement depuis le tableau national et la page des communes.</p>
+{% endif %}
+{% endblock %}
+{% block actions %}
+{% if cause == "csrf" %}<a class="bouton principal" href="">Recharger la page</a>{% endif %}
+<a class="bouton{% if cause != "csrf" %} principal{% endif %}" href="{% url 'national' %}">Tableau national</a>
+<a class="bouton" href="{% url 'sources' %}">Sources et téléchargements</a>
+{% endblock %}

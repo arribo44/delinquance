@@ -1,0 +1,53 @@
+{% load static %}<!doctype html>
+<html lang="fr" data-theme="{{ theme }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titre %}Délinquance en France{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'css/app.css' %}">
+<link rel="stylesheet" href="{% static 'css/themes.css' %}">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete" id="haut">
+  <a class="marque" href="{% url 'national' %}{% if query_filtres %}?{{ query_filtres }}{% endif %}">Délinquance en France</a>
+  <nav aria-label="Navigation principale">
+    <a href="{% url 'national' %}{% if query_filtres %}?{{ query_filtres }}{% endif %}" {% if page == "national" %}aria-current="page"{% endif %}>National / régional</a>
+    <a href="{% url 'communes' %}{% if query_filtres %}?{{ query_filtres }}{% endif %}" {% if page == "communes" %}aria-current="page"{% endif %}>Communes</a>
+    <a href="{% url 'sources' %}{% if query_filtres %}?{{ query_filtres }}{% endif %}" {% if page == "sources" %}aria-current="page"{% endif %}>Sources et téléchargements</a>
+    {% if explorateur_actif %}<a href="/explorateur/">Explorateur de la base</a>{% endif %}
+  </nav>
+  <form class="choix-theme" id="choix-theme" method="get" action="{% url 'choisir_theme' %}">
+    <label for="theme">Thème</label>
+    <select id="theme" name="t">
+      {% for code, libelle in themes %}<option value="{{ code }}"{% if code == theme %} selected{% endif %}>{{ libelle }}</option>{% endfor %}
+    </select>
+    <input type="hidden" name="suivant" value="{{ request.get_full_path }}">
+    <button type="submit">Appliquer</button>
+  </form>
+</header>
+<div class="mise-en-page{% if not opts %} sans-filtres{% endif %}">
+  {% if opts %}{% include "tableau/_filtres.html" %}{% endif %}
+  <main id="contenu">
+    {% block contenu %}{% endblock %}
+  </main>
+</div>
+<a href="#haut" class="haut-de-page cache" id="haut-de-page" aria-label="Remonter en haut de la page" title="Remonter en haut de la page"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 5l-7 7 1.4 1.4L11 8.8V20h2V8.8l4.6 4.6L19 12z" fill="currentColor"/></svg></a>
+<footer class="pied">
+  <div class="pied-texte">
+  Données : <a href="https://www.data.gouv.fr/datasets/621df2954fa5a3b5a023e23c/" target="_blank" rel="noopener noreferrer">bases statistiques de la délinquance enregistrée (SSMSI, data.gouv.fr)<span class="visuellement-cache"> (nouvel onglet)</span></a>, licence ouverte. <a href="{% url 'sources' %}">Sources et téléchargements</a>.
+  {% if verifier_datagouv %}<span id="fraicheur" data-url="{% url 'api_fraicheur' %}" aria-live="polite"></span>{% endif %}
+  </div>
+  <p class="version">Version {{ version }}</p>
+</footer>
+{% block graphiques %}
+<script src="{% static 'vendor/vega/vega-6.4.2.min.js' %}"></script>
+<script src="{% static 'vendor/vega/vega-lite-6.4.1.min.js' %}"></script>
+<script src="{% static 'vendor/vega/vega-embed-7.5.0.min.js' %}"></script>
+<script src="{% static 'vendor/vega/vega-interpreter-2.3.2.js' %}"></script>
+<script src="{% static 'js/graphiques.js' %}"></script>
+{% endblock %}
+<script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{% extends "erreurs/base_erreur.html" %}
+{% comment %}Gabarit volontairement autonome : aucune donnée de la base (elle peut être la cause de l'erreur).{% endcomment %}
+{% block titre_erreur %}Incident technique{% endblock %}
+{% block code %}500{% endblock %}
+{% block titre_page %}Incident technique{% endblock %}
+{% block illustration %}
+<svg viewBox="0 0 200 160" width="200" height="160" focusable="false">
+  <path d="M24 140h156" stroke="#1f2328" stroke-width="4" stroke-linecap="round"/>
+  <rect x="36" y="92" width="24" height="48" rx="3" fill="#e3ebff" stroke="#1d4ed8" stroke-width="4"/>
+  <rect x="74" y="64" width="24" height="76" rx="3" fill="#e3ebff" stroke="#1d4ed8" stroke-width="4"/>
+  <path d="M112 140v-28l9-8-9-10 9-10-9-8v-8h24v72z" fill="#fff4e5" stroke="#b42318" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M150 24l26 46h-52z" fill="#fff4e5" stroke="#b42318" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M150 40v14" stroke="#b42318" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="150" cy="62" r="3" fill="#b42318"/>
+</svg>
+{% endblock %}
+{% block explication %}
+<p>Une erreur inattendue a interrompu le calcul de cette page. Elle a été consignée dans le journal
+du serveur pour être analysée.</p>
+<p>Les chiffres publiés ne sont pas en cause : il s'agit d'un problème de l'application. Réessayer
+dans un instant suffit souvent ; sinon, revenir au tableau national.</p>
+{% endblock %}
+{% block actions %}
+<a class="bouton principal" href="">Réessayer</a>
+<a class="bouton" href="{% url 'national' %}">Tableau national</a>
+{% endblock %}

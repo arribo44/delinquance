@@ -1,0 +1,54 @@
+<aside class="filtres" aria-label="Filtres">
+<form id="filtres" method="get">
+  <input type="hidden" name="f" value="1">
+  <input type="hidden" name="unite_prec" value="{{ f.unite }}">
+  <h2>Filtres</h2>
+
+  <fieldset>
+    <legend>Années</legend>
+    <div class="cases colonnes-3">
+      {% for a in opts.annees %}<label><input type="checkbox" name="annee" value="{{ a }}" data-auto {% if a in f.annees %}checked{% endif %}> {{ a }}</label>{% endfor %}
+    </div>
+    <p class="actions-cases"><button type="button" data-cocher="annee" data-valeur="1">Toutes</button> <button type="button" data-cocher="annee" data-valeur="0">Aucune</button></p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Unité de compte</legend>
+    <p class="aide">Chaque type a sa propre unité : additionner des unités différentes n'a pas de sens.</p>
+    {% for u in unites %}<label class="bloc"><input type="radio" name="unite" value="{{ u }}" data-auto {% if u == f.unite %}checked{% endif %}> {{ u }}</label>{% endfor %}
+  </fieldset>
+
+  <label class="champ">Régions
+    <select name="region" multiple size="5" data-auto-select>
+      {% for r in opts.regions %}<option value="{{ r }}" {% if r in f.regions %}selected{% endif %}>{{ r }}</option>{% endfor %}
+    </select>
+  </label>
+  <p class="aide">Aucune sélection : toutes les régions. Ctrl+clic pour en choisir plusieurs.</p>
+
+  <label class="champ">Départements
+    <select name="dep" multiple size="8">
+      {% for d in deps_dispo %}<option value="{{ d.DEP }}" {% if d.DEP in f.deps %}selected{% endif %}>{{ d.DEP }} - {{ d.LIB_DPT }}</option>{% endfor %}
+    </select>
+  </label>
+  <p class="aide">Aucune sélection : tous les départements{% if f.regions %} des régions choisies{% endif %}.</p>
+
+  <fieldset>
+    <legend>Familles</legend>
+    {% for fa in familles_unite %}<label class="bloc"><input type="checkbox" name="famille" value="{{ fa }}" data-auto {% if fa in f.familles %}checked{% endif %}> {{ fa }}</label>{% endfor %}
+    {% if f.familles_deduites %}<p class="aide">Familles déduites des types : {{ f.familles_deduites|join:", " }}</p>{% endif %}
+  </fieldset>
+
+  <fieldset>
+    <legend>Types de délinquance</legend>
+    {% for t in types_dispo %}<label class="bloc"><input type="checkbox" name="type" value="{{ t }}" data-auto {% if t in f.indicateurs %}checked{% endif %}> {{ t }}</label>{% endfor %}
+  </fieldset>
+
+  {% for message in f.avertissements %}<p class="encadre alerte" role="status">{{ message }}</p>{% endfor %}
+
+  <div class="boutons">
+    <button type="submit" class="principal">Appliquer</button>
+    <a class="bouton" href="{{ request.path }}">Réinitialiser</a>
+  </div>
+  <p class="aide">Filtres actifs : {{ resume_filtres }}. L'adresse de la page reprend la sélection : elle peut être partagée.</p>
+</form>
+</aside>

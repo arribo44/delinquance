@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% load format_fr %}
+{% block titre %}Sources et téléchargements – Délinquance en France{% endblock %}
+{% block graphiques %}{% endblock %}
+{% block contenu %}
+<h1>Sources et téléchargements</h1>
+<p class="chapo">Les chiffres de ce site proviennent des bases statistiques publiées par le Service statistique ministériel
+de la sécurité intérieure (SSMSI) sur data.gouv.fr. Vous pouvez télécharger ci-dessous les fichiers officiels,
+directement depuis data.gouv.fr, ou exporter votre propre sélection.</p>
+
+{% if liste_ancienne %}<p class="encadre alerte" role="status">data.gouv.fr est momentanément injoignable : la liste ci-dessous est la dernière connue{% if jeu.verifie_le %} (vérifiée le {{ jeu.verifie_le }}){% endif %}.</p>{% endif %}
+
+<div class="grille-2">
+  <section class="panneau" aria-labelledby="titre-jeu">
+    <h2 id="titre-jeu">Le jeu de données</h2>
+    {% if jeu %}
+    <dl class="fiche">
+      <dt>Titre</dt><dd>{{ jeu.titre }}</dd>
+      <dt>Producteur</dt><dd>{{ jeu.producteur|default:"SSMSI – ministère de l'Intérieur" }}</dd>
+      <dt>Période couverte</dt><dd>{{ jeu.debut }} à {{ jeu.fin }}</dd>
+      <dt>Mise à jour</dt><dd>{{ jeu.frequence|capfirst }}, dernière le {{ jeu.maj|date_fr }}</dd>
+      <dt>Licence</dt><dd>{% if jeu.licence_url %}<a href="{{ jeu.licence_url }}" target="_blank" rel="noopener noreferrer">{{ jeu.licence }}<span class="visuellement-cache"> (nouvel onglet)</span></a>{% else %}{{ jeu.licence }}{% endif %}</dd>
+    </dl>
+    <p><a class="bouton" href="{{ jeu.page }}" target="_blank" rel="noopener noreferrer">Voir la page du jeu de données sur data.gouv.fr ↗<span class="visuellement-cache"> (nouvel onglet)</span></a></p>
+    {% if jeu.verifie_le %}<p class="aide">Informations lues sur l'API data.gouv.fr le {{ jeu.verifie_le }} (actualisées toutes les heures).</p>{% endif %}
+    {% else %}
+    <p>{% if verification_active %}data.gouv.fr est momentanément injoignable : la liste des fichiers ne peut pas être affichée.{% else %}La consultation de data.gouv.fr est désactivée sur ce serveur.{% endif %}</p>
+    <p><a class="bouton" href="{{ url_jeu }}" target="_blank" rel="noopener noreferrer">Ouvrir le jeu de données sur data.gouv.fr ↗<span class="visuellement-cache"> (nouvel onglet)</span></a></p>
+    {% endif %}
+  </section>
+
+  <section class="panneau" aria-labelledby="titre-etat">
+    <h2 id="titre-etat">Les données de ce site</h2>
+    {% if base_absente %}
+    <p class="encadre alerte">La base du site est en cours de préparation.</p>
+    {% else %}
+    {% if fraicheur.statut == "a_jour" %}<p class="etat a_jour">✓ À jour : identiques à la dernière publication sur data.gouv.fr.</p>
+    {% elif fraicheur.statut == "nouvelle_version" %}<p class="etat nouvelle_version">Une nouvelle version a été publiée{% if fraicheur.distant.maj %} le {{ fraicheur.distant.maj|date_fr }}{% endif %} : le site sera mis à jour prochainement.</p>
+    {% else %}<p class="etat inconnu">Fraîcheur non vérifiable pour le moment.</p>{% endif %}
+    <dl class="fiche">
+      <dt>Fichier source</dt><dd><code>{{ meta.source_fichier }}</code></dd>
+      <dt>Empreinte SHA-1</dt><dd><code class="empreinte">{{ meta.source_sha1 }}</code></dd>
+      <dt>Base construite le</dt><dd>{{ meta.date_construction|date_fr }}</dd>
+    </dl>
+    <p class="aide">Méthode : les arrondissements de Paris, Lyon et Marseille sont exclus des totaux (ces villes figurent aussi en commune entière),
+    les communes sous secret statistique sont complétées par la valeur moyenne publiée par le SSMSI, et les taux sont recalculés.
+    Les totaux départementaux obtenus sont contrôlés automatiquement contre la base départementale officielle.</p>
+    {% endif %}
+  </section>
+</div>
+
+{% if donnees %}
+<section class="panneau" aria-labelledby="titre-fichiers">
+  <h2 id="titre-fichiers">Fichiers de données officiels</h2>
+  <p class="aide">Les téléchargements se font directement depuis data.gouv.fr. L'empreinte SHA-1 publiée permet de vérifier que le fichier reçu est intact.</p>
+  <div class="defilement">
+  <table class="tableau-sources">
+    <thead><tr><th scope="col">Fichier</th><th scope="col">Format</th><th scope="col" class="num">Taille</th><th scope="col">Mis à jour</th><th scope="col">Sur ce site</th><th scope="col"><span class="visuellement-cache">Téléchargement</span></th></tr></thead>
+    <tbody>
+    {% for ligne in donnees %}{% with r=ligne.r %}
+    <tr>
+      <td class="titre-fichier">
+        <strong>{% if r.niveau %}Base {{ r.niveau }}{% else %}{{ r.titre }}{% endif %}</strong>
+        {% if r.niveau %}<span class="aide">{{ r.titre }}</span>{% endif %}
+        {% if r.sha1 %}<details><summary>Empreinte SHA-1</summary><code class="empreinte">{{ r.sha1 }}</code></details>{% endif %}
+      </td>
+      <td><span class="format">{{ r.format }}</span></td>
+      <td class="num">{{ r.taille|taille }}</td>
+      <td>{{ r.maj|date_fr }}</td>
+      <td><span class="pastille {{ ligne.usage.0 }}">{{ ligne.usage.1 }}</span>{% if ligne.usage.2 %}<span class="aide">{{ ligne.usage.2 }}</span>{% endif %}</td>
+      <td>{% if r.url %}<a class="bouton principal" href="{{ r.url }}" target="_blank" rel="noopener noreferrer" aria-label="Télécharger {{ r.titre }} ({{ r.format }}, {{ r.taille|taille }}), nouvel onglet">Télécharger</a>{% else %}<span class="aide">lien indisponible</span>{% endif %}</td>
+    </tr>
+    {% endwith %}{% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <details class="aide-verification">
+    <summary>Vérifier l'intégrité d'un fichier téléchargé</summary>
+    <p>Calculez son empreinte et comparez-la à celle affichée ci-dessus :</p>
+    <ul>
+      <li>Linux : <code>sha1sum nom_du_fichier</code></li>
+      <li>macOS : <code>shasum -a 1 nom_du_fichier</code></li>
+      <li>Windows (PowerShell) : <code>Get-FileHash nom_du_fichier -Algorithm SHA1</code></li>
+    </ul>
+  </details>
+</section>
+{% endif %}
+
+{% if documents %}
+<section class="panneau" aria-labelledby="titre-docs">
+  <h2 id="titre-docs">Documentation et atlas</h2>
+  <ul class="liste-documents">
+    {% for ligne in documents %}{% with r=ligne.r %}
+    <li>
+      <div>
+        {% if r.url %}<a href="{{ r.url }}" target="_blank" rel="noopener noreferrer">{{ r.titre }}<span class="visuellement-cache"> (nouvel onglet)</span></a>{% else %}{{ r.titre }}{% endif %}
+        {% if r.type == "documentation" %}<span class="pastille reference">À lire en premier</span>{% endif %}
+        <span class="aide">PDF · {{ r.taille|taille }}{% if r.taille and r.taille > 50000000 %} · fichier volumineux{% endif %}</span>
+      </div>
+    </li>
+    {% endwith %}{% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<div class="grille-2">
+  <section class="panneau" aria-labelledby="titre-selection">
+    <h2 id="titre-selection">Exporter votre sélection</h2>
+    {% if f and f.complet %}
+    <p>Toutes les lignes communales correspondant aux filtres en cours : {{ f.indicateurs|length }} type(s) de délinquance, unité « {{ f.unite }} »,
+    {{ f.annees|length }} année(s), {% if f.deps %}{{ f.deps|length }} département(s){% elif f.regions %}{{ f.regions|length }} région(s){% else %}toute la France{% endif %}.</p>
+    <p><a class="bouton principal" href="{% url 'export_csv' %}?{{ query_filtres }}">Télécharger la sélection (CSV)</a></p>
+    <p class="aide">Une ligne par commune, année et type : code INSEE, nom, département, région, nombre, taux, population, statut de diffusion,
+    valeur complémentaire des communes sous secret et colonne <code>est_arrondissement</code> (à exclure pour faire des totaux).
+    1 000 000 de lignes au plus ; modifier la sélection depuis le <a href="{% url 'national' %}?{{ query_filtres }}">tableau de bord</a>.</p>
+    {% elif f %}
+    <p>Aucune donnée sélectionnée : choisir au moins une année et un type sur le <a href="{% url 'national' %}?{{ query_filtres }}">tableau de bord</a>.</p>
+    {% else %}
+    <p>L'export sera disponible dès que la base du site sera prête.</p>
+    {% endif %}
+  </section>
+
+  <section class="panneau" aria-labelledby="titre-citer">
+    <h2 id="titre-citer">Réutiliser et citer</h2>
+    <p>Les données sont publiées sous {% if jeu %}{{ jeu.licence }}{% else %}Licence Ouverte{% endif %} : la réutilisation est libre, y compris commerciale,
+    à condition de mentionner la source et la date de dernière mise à jour. Par exemple :</p>
+    <blockquote class="citation">Source : SSMSI, bases statistiques communale, départementale et régionale de la délinquance enregistrée par la police
+    et la gendarmerie nationales, data.gouv.fr{% if jeu.maj %}, mise à jour du {{ jeu.maj|date_fr }}{% endif %}.</blockquote>
+    <p class="aide">Les taux des petites communes varient fortement d'une année à l'autre, et les données d'une commune peuvent être sous secret
+    statistique : lire la notice méthodologique avant toute comparaison.</p>
+  </section>
+</div>
+
+{% if referentiels %}
+<section class="panneau" aria-labelledby="titre-referentiels">
+  <h2 id="titre-referentiels">Référentiels utilisés par le site</h2>
+  <p class="aide">Fichiers complémentaires utilisés pour nommer les communes et tracer la carte. Ils ne sont pas proposés au téléchargement ici.</p>
+  <table>
+    <thead><tr><th scope="col">Fichier</th><th scope="col">Rôle</th><th scope="col" class="num">Taille</th></tr></thead>
+    <tbody>{% for ref in referentiels %}<tr><td><code>{{ ref.nom }}</code></td><td>{{ ref.role }}</td><td class="num">{{ ref.taille|taille }}</td></tr>{% endfor %}</tbody>
+  </table>
+</section>
+{% endif %}
+
+<section class="panneau" aria-labelledby="titre-statuts">
+  <h2 id="titre-statuts">Comprendre les mentions</h2>
+  <dl class="legende">
+    <dt><span class="pastille a_jour">Utilisé par ce site · à jour</span></dt><dd>Le site a été construit à partir de ce fichier, dans sa dernière version publiée (empreintes identiques).</dd>
+    <dt><span class="pastille nouvelle_version">Utilisé par ce site · nouvelle version</span></dt><dd>data.gouv.fr a publié une version plus récente que celle du site ; elle sera intégrée à la prochaine mise à jour.</dd>
+    <dt><span class="pastille reference">Référence de contrôle</span></dt><dd>Chiffres officiels auxquels les totaux du site sont comparés automatiquement.</dd>
+    <dt><span class="pastille neutre">Même contenu</span> / <span class="pastille neutre">Non utilisé par ce site</span></dt><dd>Fichier publié par le SSMSI, proposé pour vos propres analyses.</dd>
+  </dl>
+</section>
+{% endblock %}

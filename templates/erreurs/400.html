@@ -1,0 +1,25 @@
+{% extends "erreurs/base_erreur.html" %}
+{% comment %}Rien n'est repris de la requête (adresse, hôte) : elle peut être forgée.{% endcomment %}
+{% block titre_erreur %}Demande non conforme{% endblock %}
+{% block code %}400{% endblock %}
+{% block titre_page %}Demande non conforme{% endblock %}
+{% block illustration %}
+<svg viewBox="0 0 200 160" width="200" height="160" focusable="false">
+  <rect x="44" y="18" width="104" height="128" rx="6" fill="#e3ebff" stroke="#1d4ed8" stroke-width="4"/>
+  <rect x="76" y="10" width="40" height="18" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="4"/>
+  <path d="M62 50h68M62 68h52M62 86h60" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M62 106c8-8 14 8 22 0s14 8 22 0" fill="none" stroke="#1f2328" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="150" cy="118" r="24" fill="#fff4e5" stroke="#b42318" stroke-width="4"/>
+  <path d="M141 109l18 18M159 109l-18 18" stroke="#b42318" stroke-width="5" stroke-linecap="round"/>
+</svg>
+{% endblock %}
+{% block explication %}
+<p>Le serveur n'a pas pu traiter cette demande : elle est mal formée ou ne lui est pas adressée
+sous un nom qu'il reconnaît.</p>
+<p>Cela arrive avec un lien recopié incomplètement ou modifié à la main. Repartir du tableau
+national et refaire la sélection avec les filtres règle le problème.</p>
+{% endblock %}
+{% block actions %}
+<a class="bouton principal" href="/">Tableau national</a>
+<a class="bouton" href="/communes/">Classement des communes</a>
+{% endblock %}
