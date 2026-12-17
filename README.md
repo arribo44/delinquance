@@ -6,6 +6,46 @@ publiées par le SSMSI sur data.gouv.fr (2016-2025).
 
 La version Streamlit précédente est archivée dans `ANCIEN_STREAMLIT/`.
 
+![Vue nationale](docs/captures/national.png)
+
+## Aperçu
+
+### Vue nationale / régionale
+
+Indicateurs clés avec leur tendance, top 5 des types, évolution par type, filtres (années, unité de
+compte, régions, départements, familles, types) dans la colonne de gauche.
+
+**Par département** : carte de la France métropolitaine, classement des départements et tableau de
+l'outre-mer, en taux pour 1000 habitants ou en nombre.
+
+![Carte et classement des départements](docs/captures/carte.png)
+
+### Communes
+
+Recherche d'une commune (sans accents ou par code INSEE) et classement des communes.
+
+![Recherche et classement des communes](docs/captures/communes.png)
+
+Fiche commune : taux comparé au département, à la France et aux communes de taille comparable.
+
+![Fiche commune (Nantes)](docs/captures/commune.png)
+
+### Sources et téléchargements
+
+![Sources et téléchargements](docs/captures/sources.png)
+
+### Explorateur de la base
+
+![Explorateur DuckDB](docs/captures/explorateur.png)
+
+### Thèmes
+
+| Clair | Dossier d'enquête |
+|---|---|
+| ![Thème clair](docs/captures/theme-clair.png) | ![Thème dossier d'enquête](docs/captures/theme-dossier.png) |
+| **Salle de commandement** | **Bleu institutionnel** |
+| ![Thème salle de commandement](docs/captures/theme-commandement.png) | ![Thème bleu institutionnel](docs/captures/theme-institutionnel.png) |
+
 ## Démarrage rapide
 
 ```bash
